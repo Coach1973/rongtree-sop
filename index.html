@@ -176,6 +176,25 @@ tr:last-child td{border-bottom:none}
 .demo .shot img{display:block;width:100%}
 .demo ul{padding-left:1.2em;margin:16px 0 0}.demo li{margin:8px 0}
 @media (max-width:860px){.demo{grid-template-columns:1fr;gap:28px}}
+/* prep：前置作業＋接下來的訪談＋空檔（即時資料） */
+.prep-card{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:30px 32px;margin-bottom:40px}
+.prep-card h3{font-size:30px;margin:8px 0 12px}
+.prep-card p{margin:0 0 12px;color:var(--ink-soft)}
+.prep-card ol{margin:0;padding-left:1.4em}.prep-card li{margin:6px 0}
+.sub-h{font-size:30px;margin:44px 0 14px}
+.hint{color:var(--ink-soft);margin:0 0 16px}
+.pl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pl li{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 22px;background:var(--card);border:1px solid var(--rule);border-radius:14px}
+.pl .when{font-family:var(--serif);font-weight:700;font-size:24px}
+.pl .when small{font-family:var(--sans);font-weight:400;font-size:20px;color:var(--ink-soft);margin-left:10px}
+.pl .who{flex:1 1 260px;color:var(--ink)}
+.pl .who .fld{display:block}
+.pl .who .inv{color:var(--ink-soft)}
+.pl .none{color:var(--ink-soft)}
+.pl a.go,.pl a.ok{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:20px;padding:8px 20px;border-radius:999px}
+.pl a.go{background:var(--forest);color:#f6e9c9}
+.pl a.ok{background:#e4f3e6;color:#1b5e2b;border:1px solid #9bcfa6}
+.pl.open li{border-left:6px solid var(--gold)}
 footer{background:#121c15;color:#cdbf9f;padding:46px 0;text-align:center;font-size:20px}
 footer b{color:var(--gold);font-family:var(--serif)}
 
@@ -200,12 +219,13 @@ footer b{color:var(--gold);font-family:var(--serif)}
 <nav class="nav"><div class="wrap">
   <a class="brand" href="#top"><i>榮</i>榮樹下 SOP</a>
   <a class="l" href="#why">為什麼改</a>
-  <a class="l" href="#flow">流程總圖</a>
   <a class="l" href="#steps">逐步說明</a>
-  <a class="l" href="#better">優化重點</a>
+  <a class="l" href="#flow">流程總圖</a>
+  <a class="l" href="#prep">前置作業與排程</a>
   <a class="l" href="#tracker">進度表</a>
   <a class="l" href="#tpl">訊息範本</a>
   <a class="l" href="#links">常用連結</a>
+  <a class="l" href="#better">優化重點</a>
 </div></nav>
 
 <header class="hero" id="top">
@@ -217,6 +237,7 @@ footer b{color:var(--gold);font-family:var(--serif)}
     <div class="chips"><span class="chip">兩個群組取代 20 個臨時群</span><span class="chip">團隊代預約、代填來賓卡</span><span class="chip">來賓自由選擇是否加入大群</span></div>
   </div>
 </header>
+
 
 <!-- WHY -->
 <section id="why"><div class="wrap">
@@ -253,10 +274,100 @@ footer b{color:var(--gold);font-family:var(--serif)}
   </div>
 </div></section>
 
+<!-- STEPS -->
+<section id="steps"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">02 ／ 逐步說明</div>
+    <h2>每一步，誰做、做什麼</h2>
+    <p>原則只有一句：<b>來賓只需要「點連結進群、回一個數字、準時受訪」</b>，其他都交給團隊。</p>
+  </div>
+
+  <div class="feature">
+    <div class="ph"><img src="img/elder-phone.jpg" alt="志工協助來賓用手機加入 LINE 群組"></div>
+    <div>
+      <div class="eyebrow">階段一＋二</div>
+      <h3>邀請進群，團隊代預約</h3>
+      <p>所有待訪來賓都加入同一個預約群。團隊在群裡用 @標記 跟每位來賓個別確認時間，再自己進預約系統替他送出，來賓卡也可以由團隊代填。</p>
+      <p>來賓不必學會任何系統，只要會用 LINE。</p>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="no">1</div><h4>確定人選、私訊邀約</h4><p>由主持人或推薦人私訊邀約訊息（範本 A），附上預約群連結或 QR Code。</p><span class="who t">團隊</span></div>
+    <div class="step"><div class="no">2</div><h4>來賓加入預約群</h4><p>來賓點連結進群，團隊發歡迎訊息（範本 B）。群內只談時間，個人資料一律走來賓卡，保護隱私。</p><span class="who g">來賓</span></div>
+    <div class="step"><div class="no">3</div><h4>用「選數字」約時間</h4><p>從預約系統的空檔挑 2–3 個時段，請來賓直接回「1、2 或 3」。一場一小時，前後保留 30 分鐘緩衝。</p><span class="who t">團隊</span><div class="tip">來賓回一個數字，比自己看行事曆容易太多。</div></div>
+    <div class="step"><div class="no">4</div><h4>團隊代送出預約</h4><p>團隊進預約系統，選好時段、填姓名與聯絡方式送出，系統產生這位來賓的專屬來賓卡連結。</p><span class="who t">團隊</span></div>
+    <div class="step"><div class="no">5</div><h4>來賓卡：兩條路</h4><p><b>會操作</b>：把來賓卡連結傳給他自己填（範本 C）。<br><b>不會操作</b>：打 10 分鐘電話，或請他用 LINE 語音回答三個問題，團隊整理後代填送出。</p><span class="who g">來賓</span> <span class="who t">或團隊代填</span></div>
+    <div class="step"><div class="no">6</div><h4>後台確認、兩次提醒</h4><p>到後台確認出現在「已交資料的來賓」。訪談前一天與當天一小時前，在群內 @來賓 提醒（範本 D）。</p><span class="who t">團隊</span></div>
+  </div>
+
+
+  <div class="demo">
+    <div class="shot"><img src="img/guest-card-demo.webp" alt="來賓卡填寫示範畫面"></div>
+    <div>
+      <div class="eyebrow">示範｜來賓卡長這樣</div>
+      <h3>代填前先看一次，心裡就有底</h3>
+      <p>預約送出後，系統會給這位來賓一張專屬來賓卡，最上方會顯示訪談時間。電話代填時，照著欄位順序問就好：</p>
+      <ul>
+        <li><b>必填：</b>姓名、公司／職稱、電話或 Email、一段自我介紹、人生中最重要的轉折、您的公益故事</li>
+        <li><b>選填：</b>希望透過節目推動的事、網站或社群連結、不希望在節目中提到的話題</li>
+      </ul>
+      <div class="tip">「不希望提到的話題」一定要問，主持人當天才能避開。</div>
+    </div>
+  </div>
+
+  <div id="warmup" style="margin-top:80px">
+    <div class="eyebrow">訪談前｜二選一</div>
+    <h3 style="font-size:34px;margin:8px 0 14px">會前會：給還不熟節目的來賓先暖身</h3>
+    <p style="color:var(--ink-soft);margin:0">正式訪談另外約時間。不少來賓一開始不清楚《榮樹下》在做什麼，先聊過一次，上節目時會輕鬆自在很多。例如身心平衡發展協會的理事長，一開始也不太懂節目形式，會前會聊完之後就很開心。約好訪談時間時，就在預約群問來賓要選哪一種（範本 H）：</p>
+    <div class="opt2">
+      <div class="a"><span class="tag">選項 1</span><h4>需要提前暖身：安排會前會</h4>
+        <ul><li>不是正式會議，<b>不定時、不定點，也不發通告</b></li>
+        <li>三方（來賓＋主持人＋團隊）約個時間，在 LINE 線上聊一下</li>
+        <li>簡單說明節目形式、之後會怎麼訪問</li>
+        <li>聊完再約正式訪談時間</li></ul></div>
+      <div class="b"><span class="tag">選項 2</span><h4>不需要會前會：直接上節目</h4>
+        <ul><li>請來賓<b>訪談前 30 分鐘</b>先上線</li>
+        <li>測試設備：喇叭聲音、麥克風、鏡頭</li>
+        <li>主持人通常也會提前半小時上線，一起確認</li>
+        <li>用範本 D 提醒時間，並附上 ZOOM 會議室</li></ul></div>
+    </div>
+    <div class="tip">在進度表的「暖身」欄記下「會前會 ✅」或「直接上」，主持人一看就知道這位來賓聊過沒。</div>
+  </div>
+
+  <div class="feature rev" style="margin-top:80px">
+    <div class="ph"><img src="img/interview.webp" alt="線上訪談錄影與 Podcast 錄音"></div>
+    <div>
+      <div class="eyebrow">階段三＋五</div>
+      <h3>訪談錄影，一份素材兩種用途</h3>
+      <p>訪談全程以 ZOOM 錄影。錄音做成 Podcast，發布在 SoundOn「榮樹下」頻道；影片先暫存，等有剪輯人手時，再剪成短影音發布到各平台與頻道。</p>
+      <div class="tip">檔名統一用「EP編號_日期_來賓姓名」，例如「EP15_1104_吳寶玉」，日後換人剪輯也能馬上找到。</div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="no">7</div><h4>準時訪談＋錄影</h4><p>主持人與來賓提前 30 分鐘上線測試設備，在指定時間進行訪談，ZOOM 錄影；建議另外開一支手機錄音備份，以防網路中斷。</p><span class="who g">來賓</span> <span class="who t">團隊</span></div>
+    <div class="step"><div class="no">8</div><h4>感謝＋詢問大群意願</h4><p>訪談後私訊感謝（範本 E），詢問是否願意加入「榮樹下談公益」大群。願意就拉進大群；不方便就完全尊重。</p><span class="who t">團隊</span></div>
+    <div class="step"><div class="no">9</div><h4>移出預約群</h4><p>移出前先在群裡或私訊說明「訪談完成，已移到大群／之後私訊通知上架」，來賓才不會誤以為被踢出。可以每週固定一天批次處理。</p><span class="who t">團隊</span></div>
+    <div class="step"><div class="no">10</div><h4>Podcast 上架</h4><p>錄音剪好上架 SoundOn 後，在大群公告（範本 G），並私訊來賓連結，邀請他轉分享給親友。</p><span class="who t">團隊</span></div>
+    <div class="step"><div class="no">11</div><h4>短影音（有人手時）</h4><p>暫存的 ZOOM 影片，等有剪輯人手時再剪成短影音，發布到節目的平台與頻道。</p><span class="who t">團隊</span></div>
+  </div>
+
+  <div class="feature" style="margin-top:80px;margin-bottom:0">
+    <div class="ph"><img src="img/community.jpg" alt="受訪過的來賓在大榕樹下聚會交流"></div>
+    <div>
+      <div class="eyebrow">善循環</div>
+      <h3>大群：每一位來賓都能再帶一位</h3>
+      <p>每次排定新的訪談，就在大群用固定格式發節目通告（範本 F），附上 ZOOM 會議室，有興趣的人當天都能進來聽故事。大群裡的每個人有兩種參與方式：</p>
+      <p><b>① 自己來當來賓</b>：回覆公告，團隊私訊安排，從階段一開始。<br><b>② 邀請朋友一起來</b>：把網站上的嘉賓席邀請函傳給朋友，朋友加入預約群即可。</p>
+    </div>
+  </div>
+</div></section>
+
 <!-- FLOWCHART -->
 <section id="flow"><div class="wrap">
   <div class="sec-head">
-    <div class="eyebrow">02 ／ 流程總圖</div>
+    <div class="eyebrow">03 ／ 流程總圖</div>
     <h2>一張圖看懂整個流程</h2>
     <p>綠色是工作團隊要做的事，金色是來賓要做的事，虛線框是在預約系統裡完成的動作。</p>
   </div>
@@ -350,111 +461,33 @@ footer b{color:var(--gold);font-family:var(--serif)}
   </div>
 </div></section>
 
-<!-- STEPS -->
-<section id="steps"><div class="wrap">
+<!-- PREP 前置作業＋接下來的訪談＋空檔時間（即時讀 /api/rongtree/prep，與教練行程總表連動） -->
+<section id="prep" style="background:var(--paper-2)"><div class="wrap">
   <div class="sec-head">
-    <div class="eyebrow">03 ／ 逐步說明</div>
-    <h2>每一步，誰做、做什麼</h2>
-    <p>原則只有一句：<b>來賓只需要「點連結進群、回一個數字、準時受訪」</b>，其他都交給團隊。</p>
+    <div class="eyebrow">04 ／ 前置作業與排程</div>
+    <h2>來賓要先做什麼，接下來排哪幾場</h2>
+    <p>下面的「接下來的訪談」和「還有空檔的時間」是即時資料，直接讀教練的行程總表，打開頁面就是最新的，不用手動更新。</p>
   </div>
 
-  <div class="feature">
-    <div class="ph"><img src="img/elder-phone.jpg" alt="志工協助來賓用手機加入 LINE 群組"></div>
-    <div>
-      <div class="eyebrow">階段一＋二</div>
-      <h3>邀請進群，團隊代預約</h3>
-      <p>所有待訪來賓都加入同一個預約群。團隊在群裡用 @標記 跟每位來賓個別確認時間，再自己進預約系統替他送出，來賓卡也可以由團隊代填。</p>
-      <p>來賓不必學會任何系統，只要會用 LINE。</p>
-    </div>
+  <div class="prep-card">
+    <div class="eyebrow">訪談嘉賓前置作業</div>
+    <h3>坐到榮樹下之前，先讓我們認識你</h3>
+    <p>受邀的來賓，請在訪談前找到自己的場次，花 10 分鐘填寫來賓資料表。主持人會先讀過，現場就能直接聊到來賓最動人的故事。</p>
+    <ol>
+      <li>在下方「接下來的訪談」找到來賓的場次</li>
+      <li>點「填寫來賓資料表」，留下故事與照片</li>
+      <li>送出後，來賓會出現在節目網站的「已交資料的來賓」</li>
+    </ol>
+    <div class="tip">來賓不會操作時，團隊可以電話代填（見逐步說明第 5 步）；傳連結給來賓時，直接用下方清單裡的「填寫來賓資料表」。</div>
   </div>
 
-  <div class="steps">
-    <div class="step"><div class="no">1</div><h4>確定人選、私訊邀約</h4><p>由主持人或推薦人私訊邀約訊息（範本 A），附上預約群連結或 QR Code。</p><span class="who t">團隊</span></div>
-    <div class="step"><div class="no">2</div><h4>來賓加入預約群</h4><p>來賓點連結進群，團隊發歡迎訊息（範本 B）。群內只談時間，個人資料一律走來賓卡，保護隱私。</p><span class="who g">來賓</span></div>
-    <div class="step"><div class="no">3</div><h4>用「選數字」約時間</h4><p>從預約系統的空檔挑 2–3 個時段，請來賓直接回「1、2 或 3」。一場一小時，前後保留 30 分鐘緩衝。</p><span class="who t">團隊</span><div class="tip">來賓回一個數字，比自己看行事曆容易太多。</div></div>
-    <div class="step"><div class="no">4</div><h4>團隊代送出預約</h4><p>團隊進預約系統，選好時段、填姓名與聯絡方式送出，系統產生這位來賓的專屬來賓卡連結。</p><span class="who t">團隊</span></div>
-    <div class="step"><div class="no">5</div><h4>來賓卡：兩條路</h4><p><b>會操作</b>：把來賓卡連結傳給他自己填（範本 C）。<br><b>不會操作</b>：打 10 分鐘電話，或請他用 LINE 語音回答三個問題，團隊整理後代填送出。</p><span class="who g">來賓</span> <span class="who t">或團隊代填</span></div>
-    <div class="step"><div class="no">6</div><h4>後台確認、兩次提醒</h4><p>到後台確認出現在「已交資料的來賓」。訪談前一天與當天一小時前，在群內 @來賓 提醒（範本 D）。</p><span class="who t">團隊</span></div>
-  </div>
+  <h3 class="sub-h">接下來的訪談</h3>
+  <ul class="pl" id="prep-slots" aria-live="polite"><li class="none">讀取中…</li></ul>
 
-
-  <div class="demo">
-    <div class="shot"><img src="img/guest-card-demo.webp" alt="來賓卡填寫示範畫面"></div>
-    <div>
-      <div class="eyebrow">示範｜來賓卡長這樣</div>
-      <h3>代填前先看一次，心裡就有底</h3>
-      <p>預約送出後，系統會給這位來賓一張專屬來賓卡，最上方會顯示訪談時間。電話代填時，照著欄位順序問就好：</p>
-      <ul>
-        <li><b>必填：</b>姓名、公司／職稱、電話或 Email、一段自我介紹、人生中最重要的轉折、您的公益故事</li>
-        <li><b>選填：</b>希望透過節目推動的事、網站或社群連結、不希望在節目中提到的話題</li>
-      </ul>
-      <div class="tip">「不希望提到的話題」一定要問，主持人當天才能避開。</div>
-    </div>
-  </div>
-
-  <div id="warmup" style="margin-top:80px">
-    <div class="eyebrow">訪談前｜二選一</div>
-    <h3 style="font-size:34px;margin:8px 0 14px">會前會：給還不熟節目的來賓先暖身</h3>
-    <p style="color:var(--ink-soft);margin:0">正式訪談另外約時間。不少來賓一開始不清楚《榮樹下》在做什麼，先聊過一次，上節目時會輕鬆自在很多。例如身心平衡發展協會的理事長，一開始也不太懂節目形式，會前會聊完之後就很開心。約好訪談時間時，就在預約群問來賓要選哪一種（範本 H）：</p>
-    <div class="opt2">
-      <div class="a"><span class="tag">選項 1</span><h4>需要提前暖身：安排會前會</h4>
-        <ul><li>不是正式會議，<b>不定時、不定點，也不發通告</b></li>
-        <li>三方（來賓＋主持人＋團隊）約個時間，在 LINE 線上聊一下</li>
-        <li>簡單說明節目形式、之後會怎麼訪問</li>
-        <li>聊完再約正式訪談時間</li></ul></div>
-      <div class="b"><span class="tag">選項 2</span><h4>不需要會前會：直接上節目</h4>
-        <ul><li>請來賓<b>訪談前 30 分鐘</b>先上線</li>
-        <li>測試設備：喇叭聲音、麥克風、鏡頭</li>
-        <li>主持人通常也會提前半小時上線，一起確認</li>
-        <li>用範本 D 提醒時間，並附上 ZOOM 會議室</li></ul></div>
-    </div>
-    <div class="tip">在進度表的「暖身」欄記下「會前會 ✅」或「直接上」，主持人一看就知道這位來賓聊過沒。</div>
-  </div>
-
-  <div class="feature rev" style="margin-top:80px">
-    <div class="ph"><img src="img/interview.webp" alt="線上訪談錄影與 Podcast 錄音"></div>
-    <div>
-      <div class="eyebrow">階段三＋五</div>
-      <h3>訪談錄影，一份素材兩種用途</h3>
-      <p>訪談全程以 ZOOM 錄影。錄音做成 Podcast，發布在 SoundOn「榮樹下」頻道；影片先暫存，等有剪輯人手時，再剪成短影音發布到各平台與頻道。</p>
-      <div class="tip">檔名統一用「EP編號_日期_來賓姓名」，例如「EP15_1104_吳寶玉」，日後換人剪輯也能馬上找到。</div>
-    </div>
-  </div>
-
-  <div class="steps">
-    <div class="step"><div class="no">7</div><h4>準時訪談＋錄影</h4><p>主持人與來賓提前 30 分鐘上線測試設備，在指定時間進行訪談，ZOOM 錄影；建議另外開一支手機錄音備份，以防網路中斷。</p><span class="who g">來賓</span> <span class="who t">團隊</span></div>
-    <div class="step"><div class="no">8</div><h4>感謝＋詢問大群意願</h4><p>訪談後私訊感謝（範本 E），詢問是否願意加入「榮樹下談公益」大群。願意就拉進大群；不方便就完全尊重。</p><span class="who t">團隊</span></div>
-    <div class="step"><div class="no">9</div><h4>移出預約群</h4><p>移出前先在群裡或私訊說明「訪談完成，已移到大群／之後私訊通知上架」，來賓才不會誤以為被踢出。可以每週固定一天批次處理。</p><span class="who t">團隊</span></div>
-    <div class="step"><div class="no">10</div><h4>Podcast 上架</h4><p>錄音剪好上架 SoundOn 後，在大群公告（範本 G），並私訊來賓連結，邀請他轉分享給親友。</p><span class="who t">團隊</span></div>
-    <div class="step"><div class="no">11</div><h4>短影音（有人手時）</h4><p>暫存的 ZOOM 影片，等有剪輯人手時再剪成短影音，發布到節目的平台與頻道。</p><span class="who t">團隊</span></div>
-  </div>
-
-  <div class="feature" style="margin-top:80px;margin-bottom:0">
-    <div class="ph"><img src="img/community.jpg" alt="受訪過的來賓在大榕樹下聚會交流"></div>
-    <div>
-      <div class="eyebrow">善循環</div>
-      <h3>大群：每一位來賓都能再帶一位</h3>
-      <p>每次排定新的訪談，就在大群用固定格式發節目通告（範本 F），附上 ZOOM 會議室，有興趣的人當天都能進來聽故事。大群裡的每個人有兩種參與方式：</p>
-      <p><b>① 自己來當來賓</b>：回覆公告，團隊私訊安排，從階段一開始。<br><b>② 邀請朋友一起來</b>：把網站上的嘉賓席邀請函傳給朋友，朋友加入預約群即可。</p>
-    </div>
-  </div>
-</div></section>
-
-<!-- BETTER -->
-<section id="better"><div class="wrap">
-  <div class="sec-head">
-    <div class="eyebrow">04 ／ 優化重點</div>
-    <h2>在你的構想上，再補強的 6 件事</h2>
-    <p>你的「預約群＋大群」架構已經很好，以下是讓它更省力、更不會漏的小調整。</p>
-  </div>
-  <div class="opt">
-    <div><h4>① 預約群用「記事本」置頂場次表</h4><p>每約好一位，就更新一則置頂記事：「11/4 19:30 吳寶玉 ✅來賓卡」。大家一眼看到全部場次，團隊不用翻聊天紀錄。</p></div>
-    <div><h4>② 一律 @標記 對方</h4><p>多人同在一群，訊息開頭一定 @來賓姓名。來賓只看自己被標記的訊息就好，也不會被別人的訊息干擾。</p></div>
-    <div><h4>③ 選數字，不要問開放題</h4><p>不問「您哪天有空？」，改給 2–3 個時段請他回數字，一來一回就能定案。</p></div>
-    <div><h4>④ 來賓卡雙軌：自己填或電話代填</h4><p>預約一定由團隊代送；來賓卡能自己填就自己填，不會填就電話 10 分鐘或語音訊息，團隊代填，不卡流程。</p></div>
-    <div><h4>⑤ 每週一次批次移出</h4><p>不用每場訪完就馬上移出，固定每週日把已訪談的人一次整理，同時發大群邀請，省時又不會漏。</p></div>
-    <div><h4>⑥ 一張進度表追到底</h4><p>用下方 9 個欄位的進度表追蹤每位來賓，誰卡在哪一步一清二楚，交接給其他同工也不會斷。</p></div>
-  </div>
+  <h3 class="sub-h">還有空檔的時間</h3>
+  <p class="hint">下面是整段有空的時間。約來賓時，從這裡挑 2–3 個時段請他回數字；一場一小時，前後場保留 30 分鐘緩衝。要代預約，點右邊「到預約區」，選好那一小時送出，系統會先保留，等教練確認。</p>
+  <ul class="pl open" id="prep-open" aria-live="polite"><li class="none">讀取中…</li></ul>
+  <p class="hint" id="prep-asof"></p>
 </div></section>
 
 <!-- TRACKER -->
@@ -620,6 +653,23 @@ https://event.bymyway.com/curated/rongtree/invite.html</pre></div>
   </div>
 </div></section>
 
+<!-- BETTER -->
+<section id="better"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">08 ／ 優化重點</div>
+    <h2>在你的構想上，再補強的 6 件事</h2>
+    <p>你的「預約群＋大群」架構已經很好，以下是讓它更省力、更不會漏的小調整。</p>
+  </div>
+  <div class="opt">
+    <div><h4>① 預約群用「記事本」置頂場次表</h4><p>每約好一位，就更新一則置頂記事：「11/4 19:30 吳寶玉 ✅來賓卡」。大家一眼看到全部場次，團隊不用翻聊天紀錄。</p></div>
+    <div><h4>② 一律 @標記 對方</h4><p>多人同在一群，訊息開頭一定 @來賓姓名。來賓只看自己被標記的訊息就好，也不會被別人的訊息干擾。</p></div>
+    <div><h4>③ 選數字，不要問開放題</h4><p>不問「您哪天有空？」，改給 2–3 個時段請他回數字，一來一回就能定案。</p></div>
+    <div><h4>④ 來賓卡雙軌：自己填或電話代填</h4><p>預約一定由團隊代送；來賓卡能自己填就自己填，不會填就電話 10 分鐘或語音訊息，團隊代填，不卡流程。</p></div>
+    <div><h4>⑤ 每週一次批次移出</h4><p>不用每場訪完就馬上移出，固定每週日把已訪談的人一次整理，同時發大群邀請，省時又不會漏。</p></div>
+    <div><h4>⑥ 一張進度表追到底</h4><p>用下方 9 個欄位的進度表追蹤每位來賓，誰卡在哪一步一清二楚，交接給其他同工也不會斷。</p></div>
+  </div>
+</div></section>
+
 <footer><b>榮樹下</b>　做對的事，自然把事做對。<br>來賓邀約 SOP ‧ 工作團隊內部使用</footer>
 
 <script>
@@ -632,6 +682,29 @@ document.querySelectorAll('.copy').forEach(btn=>{
     setTimeout(()=>{btn.textContent='複製';btn.classList.remove('done')},1800);
   });
 });
+/* 前置作業：讀 /api/rongtree/prep（與節目網站 #prep 同一份即時資料：教練行程總表裡接下來的榮樹下訪談＋空檔） */
+(()=>{
+  const slots=document.getElementById('prep-slots'),open=document.getElementById('prep-open'),asof=document.getElementById('prep-asof');
+  if(!slots||!open)return;
+  const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const day=(d,s,e)=>{const x=new Date(d+'T00:00:00+08:00');return `${x.getMonth()+1}/${x.getDate()}（${'日一二三四五六'[x.getDay()]}）<small>${s}${e?'–'+e:''}</small>`;};
+  const fail=()=>{slots.innerHTML='<li class="none">暫時讀不到訪談清單，請稍後重新整理。</li>';open.innerHTML='';};
+  fetch('/api/rongtree/prep',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+    if(!d||d.ok===false){fail();return;}
+    const up=d.upcoming||[];
+    slots.innerHTML=up.length?up.map(u=>`<li><span class="when">${day(u.date,u.start,u.end)}</span>`+
+      `<span class="who"><span class="fld">嘉賓：${u.guest?esc(u.guest):'待確認'}${u.tentative?'（時間待確認）':''}</span>`+
+      `${u.booked_by?`<span class="fld inv">邀請人：${esc(u.booked_by)}</span>`:''}</span>`+
+      (u.form?(u.submitted?`<a class="ok" href="${esc(u.form)}" target="_blank" rel="noopener">✓ 已交資料${u.count>1?`（${u.count} 位）`:''}　修改或新增</a>`
+                         :`<a class="go" href="${esc(u.form)}" target="_blank" rel="noopener">填寫來賓資料表 →</a>`):'')+`</li>`).join('')
+      :'<li class="none">接下來兩個月還沒有排定的訪談。</li>';
+    const op=d.open||[];
+    open.innerHTML=op.length?op.map(o=>`<li><span class="when">${day(o.date,'','')}</span><span class="who">晚上 ${esc(o.start)}–${esc(o.end)} 有空檔</span>`+
+      `<a class="go" href="https://event.bymyway.com/curated/rongtree/#prep" target="_blank" rel="noopener">到預約區 →</a></li>`).join('')
+      :'<li class="none">這幾天晚上都排滿了。</li>';
+    if(asof){const n=new Date();asof.textContent='資料讀取時間：'+n.getFullYear()+'/'+(n.getMonth()+1)+'/'+n.getDate()+' '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+'（重新整理頁面即可更新）';}
+  }).catch(fail);
+})();
 </script>
 </body>
 </html>
