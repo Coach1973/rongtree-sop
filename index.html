@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>榮樹下｜來賓邀約 SOP 流程</title>
+<meta name="description" content="榮樹下 Podcast 來賓邀約、代預約、訪談與社群經營的標準作業流程">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f2a22; --ink-soft:#4a5a4e; --paper:#f8f2e6; --paper-2:#efe5d1; --card:#fffaf0;
+  --forest:#1d3326; --forest-2:#2c4a37; --gold:#d9a640; --gold-deep:#a8771c; --line:#06c755;
+  --rust:#b5562f; --rule:#dccdb0;
+  --serif:"Noto Serif TC","Noto Serif CJK TC",serif;
+  --sans:"Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:20px;line-height:1.75}
+img{max-width:100%;display:block}
+a{color:var(--gold-deep)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.3;margin:0}
+.eyebrow{font-size:20px;letter-spacing:.2em;color:var(--gold-deep);font-weight:700;font-family:var(--sans)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(29,51,38,.94);backdrop-filter:blur(8px);color:#f3e7cc}
+.nav .wrap{display:flex;align-items:center;gap:26px;height:68px;overflow-x:auto;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:900;font-size:24px;color:#f6e9c9;text-decoration:none}
+.brand i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border:1.5px solid var(--gold);color:var(--gold);border-radius:6px;font-size:20px}
+.nav a.l{color:#e8dcc0;text-decoration:none;font-size:20px}
+.nav a.l:hover{color:var(--gold)}
+
+/* hero */
+.hero{position:relative;min-height:640px;color:#fff;display:flex;align-items:flex-end;background:#18251c}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,24,18,.05) 20%,rgba(15,24,18,.88) 88%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:70px;padding-top:120px;width:100%}
+.hero h1{font-size:clamp(40px,6vw,74px);font-weight:900;margin:14px 0 18px;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{max-width:760px;font-size:22px;color:#f1e8d6;margin:0}
+.hero .eyebrow{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chip{border:1px solid rgba(217,166,64,.7);background:rgba(20,30,24,.55);padding:8px 18px;border-radius:999px;font-size:20px;color:#f6e9c9}
+
+section{padding:96px 0}
+.sec-head{max-width:820px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(32px,4vw,46px);margin:10px 0 16px}
+.sec-head p{color:var(--ink-soft);margin:0}
+
+/* before/after */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ba .box{border-radius:18px;padding:34px;background:var(--card);border:1px solid var(--rule)}
+.ba .box.old{background:#f3e9e3;border-color:#e3c8b9}
+.ba .box.new{background:var(--forest);color:#f3ead6;border-color:var(--forest)}
+.ba h3{font-size:28px;margin-bottom:16px}
+.ba .new h3{color:var(--gold)}
+.ba ul{margin:0;padding-left:1.2em}
+.ba li{margin:8px 0}
+.groups{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.groups span{width:34px;height:34px;border-radius:8px;background:#d7b5a3;display:block}
+.bignum{font-family:var(--serif);font-size:56px;font-weight:900;line-height:1}
+.old .bignum{color:var(--rust)}
+.new .bignum{color:var(--gold)}
+.two-g{display:flex;gap:14px;margin:18px 0 6px}
+.two-g div{flex:1;border:1.5px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:20px;line-height:1.5}
+.two-g b{display:block;color:var(--gold);font-family:var(--serif);font-size:22px}
+
+/* flowchart */
+#flow{background:var(--paper-2)}
+.flowboard{background:var(--card);border:1px solid var(--rule);border-radius:24px;padding:40px 36px;box-shadow:0 20px 60px -30px rgba(40,30,10,.35)}
+.fb-title{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-bottom:2px solid var(--forest);padding-bottom:18px;margin-bottom:30px}
+.fb-title h3{font-size:34px;font-weight:900}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:20px}
+.legend span{display:flex;align-items:center;gap:8px}
+.dot{width:18px;height:18px;border-radius:5px;display:inline-block}
+.d-team{background:var(--forest)} .d-guest{background:var(--gold)} .d-sys{background:#fff;border:2px dashed var(--forest-2)}
+.stage{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:stretch;position:relative}
+.stage + .stage{margin-top:14px}
+.stage-tag{background:var(--forest);color:#f6e9c9;border-radius:16px;padding:18px 14px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-family:var(--serif)}
+.stage-tag b{font-size:22px;color:var(--gold);display:block}
+.stage-tag span{font-size:24px;font-weight:900}
+.nodes{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0}
+.node{border-radius:14px;padding:14px 18px;font-size:20px;line-height:1.45;min-width:160px;max-width:300px;flex:1 1 180px}
+.node small{display:block;font-size:20px;opacity:.85}
+.n-team{background:var(--forest-2);color:#f6eedb}
+.n-guest{background:#f5d998;color:#3b2a08;border:1.5px solid var(--gold)}
+.n-sys{background:#fff;border:2px dashed var(--forest-2);color:var(--forest)}
+.n-dec{background:#fff;border:2.5px solid var(--rust);color:var(--rust);font-weight:700;text-align:center}
+.arrow{color:var(--gold-deep);font-size:26px;font-weight:900;flex:0 0 auto}
+.down{text-align:center;color:var(--gold-deep);font-size:28px;line-height:1;margin:6px 0 0 150px}
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1 1 100%}
+.branch .node{max-width:none}
+.branch .yes{border-left:6px solid var(--line)}
+.branch .no{border-left:6px solid #a9a29a}
+.loop{margin-top:26px;border:2.5px dashed var(--gold);border-radius:18px;padding:22px 26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#fff7e3}
+.loop b{font-family:var(--serif);font-size:24px;color:var(--gold-deep)}
+
+.warm{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1 1 100%}
+.warm .node{max-width:none}
+.warm .w1{border-left:6px solid var(--gold)}
+.warm .w2{border-left:6px solid var(--line)}
+.opt2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.opt2 > div{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:26px}
+.opt2 .tag{display:inline-block;font-size:20px;font-weight:700;padding:4px 14px;border-radius:999px;margin-bottom:10px}
+.opt2 .a .tag{background:#f5d998;color:#3b2a08}
+.opt2 .b .tag{background:var(--forest);color:#f3e7cc}
+.opt2 h4{font-size:26px;margin:0 0 10px}
+.opt2 ul{margin:0;padding-left:1.2em;color:var(--ink-soft)}.opt2 li{margin:6px 0}
+.zoomcard{display:block;padding:18px 22px;border-radius:14px;background:#fff8e6;border:2px solid var(--gold);text-decoration:none;color:var(--ink)}
+.zoomcard b{font-family:var(--serif);font-size:22px;display:block}
+.zoomcard span{display:block;font-size:20px;color:var(--ink-soft);line-height:1.6}
+/* steps */
+.feature{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;margin:20px 0 70px}
+.feature.rev{grid-template-columns:1fr 1.05fr}
+.feature.rev .ph{order:2}
+.ph{border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(30,20,0,.5)}
+.ph img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.feature h3{font-size:34px;margin:8px 0 14px}
+.feature p{color:var(--ink-soft);margin:0 0 14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.step{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:26px 26px 22px;position:relative}
+.step .no{font-family:var(--serif);font-weight:900;font-size:44px;color:var(--gold);line-height:1}
+.step h4{font-size:24px;margin:8px 0 10px}
+.step p{margin:0;color:var(--ink-soft)}
+.who{display:inline-block;font-size:20px;padding:2px 12px;border-radius:999px;margin-top:12px;font-weight:700}
+.who.t{background:var(--forest);color:#f3e7cc}
+.who.g{background:#f5d998;color:#3b2a08}
+.tip{margin-top:14px;padding:14px 16px;border-radius:12px;background:#fff3d6;border-left:5px solid var(--gold);font-size:20px;color:#4a3a14}
+
+/* optimize */
+#better{background:var(--forest);color:#efe6d2}
+#better .sec-head p{color:#cfc4ad}
+#better .eyebrow{color:var(--gold)}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:20px}
+.opt div{border:1px solid rgba(217,166,64,.45);border-radius:18px;padding:26px;background:rgba(255,255,255,.04)}
+.opt h4{color:var(--gold);font-size:24px;margin-bottom:10px}
+.opt p{margin:0}
+
+/* tracker table */
+.tablewrap{overflow-x:auto;border-radius:16px;border:1px solid var(--rule);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:980px;font-size:20px}
+th,td{padding:14px 16px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{background:var(--forest);color:#f6e9c9;font-family:var(--serif);font-weight:700}
+td.c{text-align:center}
+tr:last-child td{border-bottom:none}
+
+/* templates */
+.tpls{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:22px}
+.tpl{background:var(--card);border:1px solid var(--rule);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.tpl header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;background:var(--paper-2);border-bottom:1px solid var(--rule)}
+.tpl header h4{font-size:22px}
+.tpl header small{font-size:20px;color:var(--ink-soft);display:block;font-family:var(--sans);font-weight:400}
+.copy{font:inherit;font-size:20px;border:none;background:var(--line);color:#fff;border-radius:999px;padding:8px 20px;cursor:pointer;flex:0 0 auto}
+.copy.done{background:var(--forest)}
+.tpl pre{margin:0;padding:22px;white-space:pre-wrap;font-family:var(--sans);font-size:20px;line-height:1.75;color:var(--ink);background:#fff;flex:1}
+
+/* links */
+.links{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start}
+.linklist{display:grid;gap:12px}
+.linklist a{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 22px;border-radius:14px;background:var(--card);border:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.linklist a b{font-family:var(--serif);font-size:22px}
+.linklist a span{color:var(--ink-soft);font-size:20px}
+.linklist a:hover{border-color:var(--gold)}
+.qr{background:#fff;border-radius:18px;padding:22px;border:1px solid var(--rule);text-align:center}
+.qr img{width:100%;max-width:300px;margin:0 auto 10px}
+.qr p{margin:0;font-size:20px;color:var(--ink-soft)}
+
+.qrs{display:grid;gap:20px}
+.zoomslot{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 22px;border-radius:14px;background:#fff8e6;border:2px dashed var(--gold)}
+.zoomslot b{font-family:var(--serif);font-size:22px}.zoomslot span{color:var(--ink-soft);font-size:20px}
+.demo{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:48px;align-items:center;margin-top:80px}
+.demo .shot{border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18);border:1px solid var(--rule);background:#000;max-width:393px}
+.demo .shot img{display:block;width:100%}
+.demo ul{padding-left:1.2em;margin:16px 0 0}.demo li{margin:8px 0}
+@media (max-width:860px){.demo{grid-template-columns:1fr;gap:28px}}
+footer{background:#121c15;color:#cdbf9f;padding:46px 0;text-align:center;font-size:20px}
+footer b{color:var(--gold);font-family:var(--serif)}
+
+@media (max-width:860px){
+  .ba,.feature,.feature.rev,.links{grid-template-columns:1fr}
+  .feature.rev .ph{order:0}
+  .stage{grid-template-columns:1fr}
+  .down{margin-left:0}
+  .arrow{transform:rotate(90deg);width:100%;text-align:center}
+  .node{max-width:none;flex-basis:100%}
+  .branch,.warm,.opt2{grid-template-columns:1fr}
+  .tpls{grid-template-columns:1fr}
+  .flowboard{padding:26px 18px}
+  section{padding:70px 0}
+  .hero{min-height:560px}
+}
+@media print{.nav,.copy{display:none} section{padding:40px 0}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#top"><i>榮</i>榮樹下 SOP</a>
+  <a class="l" href="#why">為什麼改</a>
+  <a class="l" href="#flow">流程總圖</a>
+  <a class="l" href="#steps">逐步說明</a>
+  <a class="l" href="#better">優化重點</a>
+  <a class="l" href="#tracker">進度表</a>
+  <a class="l" href="#tpl">訊息範本</a>
+  <a class="l" href="#links">常用連結</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <img src="img/hero.jpg" alt="榕樹下兩位主持人與來賓泡茶對談">
+  <div class="wrap">
+    <div class="eyebrow">榮樹下 PODCAST ‧ 工作團隊內部手冊</div>
+    <h1>來賓邀約 SOP<br><em>來賓不用會操作，也能順利上節目</em></h1>
+    <p>從「邀請一位來賓」到「Podcast 上架、來賓再邀朋友」，全部集中在兩個 LINE 群組完成：一個預約群處理所有待訪來賓，一個大群經營受訪過的夥伴。</p>
+    <div class="chips"><span class="chip">兩個群組取代 20 個臨時群</span><span class="chip">團隊代預約、代填來賓卡</span><span class="chip">來賓自由選擇是否加入大群</span></div>
+  </div>
+</header>
+
+<!-- WHY -->
+<section id="why"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">01 ／ 為什麼要改</div>
+    <h2>從「一人一群」改成「兩個群組」</h2>
+    <p>線上預約系統對來賓來說太難操作；以前每邀一位就開一個臨時群，訊息分散、容易漏接，個人群組數量也不夠用。</p>
+  </div>
+  <div class="ba">
+    <div class="box old">
+      <div class="bignum">20 個群</div>
+      <h3>以前：邀 20 人就開 20 個臨時群</h3>
+      <div class="groups" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <ul>
+        <li>訊息散在各群，難追蹤進度</li>
+        <li>容易漏看、漏回</li>
+        <li>個人群組額度被佔滿</li>
+        <li>來賓卡在「我要預約」與來賓卡那一步</li>
+      </ul>
+    </div>
+    <div class="box new">
+      <div class="bignum">2 個群</div>
+      <h3>現在：一個預約群＋一個大群</h3>
+      <div class="two-g">
+        <div><b>① 預約群</b>所有「待訪來賓」都在這裡，排時間、代預約、提醒</div>
+        <div><b>② 榮樹下談公益</b>受訪過的夥伴＋工作團隊，發公告、互相推薦</div>
+      </div>
+      <ul>
+        <li>團隊替來賓完成預約與來賓卡</li>
+        <li>訪談後移出預約群，群組永遠保持清爽</li>
+        <li>大群是否加入，完全由來賓決定</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- FLOWCHART -->
+<section id="flow"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">02 ／ 流程總圖</div>
+    <h2>一張圖看懂整個流程</h2>
+    <p>綠色是工作團隊要做的事，金色是來賓要做的事，虛線框是在預約系統裡完成的動作。</p>
+  </div>
+
+  <div class="flowboard" id="flowboard">
+    <div class="fb-title">
+      <h3>榮樹下｜來賓邀約 SOP 流程圖</h3>
+      <div class="legend"><span><i class="dot d-team"></i>團隊</span><span><i class="dot d-guest"></i>來賓</span><span><i class="dot d-sys"></i>預約系統</span></div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-tag"><b>階段一</b><span>邀請</span></div>
+      <div class="nodes">
+        <div class="node n-team">確定邀請人選<small>主持人邀請／大群推薦</small></div>
+        <span class="arrow">→</span>
+        <div class="node n-team">私訊邀約訊息<small>附預約群連結或 QR</small></div>
+        <span class="arrow">→</span>
+        <div class="node n-guest">來賓加入「預約群」<small>只要點一下連結</small></div>
+      </div>
+    </div>
+    <div class="down">↓</div>
+
+    <div class="stage">
+      <div class="stage-tag"><b>階段二</b><span>代預約</span></div>
+      <div class="nodes">
+        <div class="node n-team">群內 @來賓 約時間<small>給 2–3 個時段選數字</small></div>
+        <span class="arrow">→</span>
+        <div class="node n-sys">團隊代送出預約<small>產生專屬來賓卡</small></div>
+        <span class="arrow">→</span>
+        <div class="node n-guest">填寫來賓卡<small>不會填：電話 10 分鐘，團隊代填</small></div>
+        <span class="arrow">→</span>
+        <div class="node n-sys">後台確認「已交資料」<small>前一天＋當天再提醒</small></div>
+      </div>
+    </div>
+    <div class="down">↓</div>
+
+    <div class="stage">
+      <div class="stage-tag"><b>二選一</b><span>暖身</span></div>
+      <div class="nodes">
+        <div class="node n-dec" style="max-width:none;flex-basis:100%">來賓了解《榮樹下》的節目形式嗎？</div>
+        <div class="warm">
+          <div class="node n-guest w1">不太了解 → 安排會前會<small>三方在 LINE 線上聊一下，不發通告</small></div>
+          <div class="node n-team w2">已經了解 → 不需要會前會<small>當天提前 30 分鐘上線測試設備</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="down">↓</div>
+
+    <div class="stage">
+      <div class="stage-tag"><b>階段三</b><span>訪談</span></div>
+      <div class="nodes">
+        <div class="node n-guest">準時上線受訪<small>專用 ZOOM 會議室</small></div>
+        <span class="arrow">→</span>
+        <div class="node n-team">ZOOM 錄影＋錄音<small>依規則命名、存雲端</small></div>
+        <span class="arrow">→</span>
+        <div class="node n-dec">願意加入大群嗎？</div>
+      </div>
+    </div>
+    <div class="down">↓</div>
+
+    <div class="stage">
+      <div class="stage-tag"><b>階段四</b><span>收尾</span></div>
+      <div class="nodes">
+        <div class="branch">
+          <div class="node n-team yes">願意 → 拉進「榮樹下談公益」大群<small>再從預約群移出</small></div>
+          <div class="node n-team no">不方便 → 私訊感謝，不勉強<small>從預約群移出，上架後私訊連結</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="down">↓</div>
+
+    <div class="stage">
+      <div class="stage-tag"><b>階段五</b><span>內容產出</span></div>
+      <div class="nodes">
+        <div class="node n-team">錄音 → Podcast<small>SoundOn「榮樹下」頻道</small></div>
+        <span class="arrow">＋</span>
+        <div class="node n-team">影片暫存 → 短影音<small>有剪輯人手時再剪、再發布</small></div>
+        <span class="arrow">→</span>
+        <div class="node n-team">上架通知<small>大群公告＋私訊來賓轉分享</small></div>
+      </div>
+    </div>
+
+    <div class="loop">
+      <b>↻ 大群善循環</b>
+      <div class="node n-team" style="max-width:none">大群發固定格式「節目通告」</div>
+      <span class="arrow">→</span>
+      <div class="node n-guest" style="max-width:none">① 自己當來賓　② 傳邀請函邀朋友</div>
+      <span class="arrow">→</span>
+      <div class="node n-team" style="max-width:none">回到階段一</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- STEPS -->
+<section id="steps"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">03 ／ 逐步說明</div>
+    <h2>每一步，誰做、做什麼</h2>
+    <p>原則只有一句：<b>來賓只需要「點連結進群、回一個數字、準時受訪」</b>，其他都交給團隊。</p>
+  </div>
+
+  <div class="feature">
+    <div class="ph"><img src="img/elder-phone.jpg" alt="志工協助來賓用手機加入 LINE 群組"></div>
+    <div>
+      <div class="eyebrow">階段一＋二</div>
+      <h3>邀請進群，團隊代預約</h3>
+      <p>所有待訪來賓都加入同一個預約群。團隊在群裡用 @標記 跟每位來賓個別確認時間，再自己進預約系統替他送出，來賓卡也可以由團隊代填。</p>
+      <p>來賓不必學會任何系統，只要會用 LINE。</p>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="no">1</div><h4>確定人選、私訊邀約</h4><p>由主持人或推薦人私訊邀約訊息（範本 A），附上預約群連結或 QR Code。</p><span class="who t">團隊</span></div>
+    <div class="step"><div class="no">2</div><h4>來賓加入預約群</h4><p>來賓點連結進群，團隊發歡迎訊息（範本 B）。群內只談時間，個人資料一律走來賓卡，保護隱私。</p><span class="who g">來賓</span></div>
+    <div class="step"><div class="no">3</div><h4>用「選數字」約時間</h4><p>從預約系統的空檔挑 2–3 個時段，請來賓直接回「1、2 或 3」。一場一小時，前後保留 30 分鐘緩衝。</p><span class="who t">團隊</span><div class="tip">來賓回一個數字，比自己看行事曆容易太多。</div></div>
+    <div class="step"><div class="no">4</div><h4>團隊代送出預約</h4><p>團隊進預約系統，選好時段、填姓名與聯絡方式送出，系統產生這位來賓的專屬來賓卡連結。</p><span class="who t">團隊</span></div>
+    <div class="step"><div class="no">5</div><h4>來賓卡：兩條路</h4><p><b>會操作</b>：把來賓卡連結傳給他自己填（範本 C）。<br><b>不會操作</b>：打 10 分鐘電話，或請他用 LINE 語音回答三個問題，團隊整理後代填送出。</p><span class="who g">來賓</span> <span class="who t">或團隊代填</span></div>
+    <div class="step"><div class="no">6</div><h4>後台確認、兩次提醒</h4><p>到後台確認出現在「已交資料的來賓」。訪談前一天與當天一小時前，在群內 @來賓 提醒（範本 D）。</p><span class="who t">團隊</span></div>
+  </div>
+
+
+  <div class="demo">
+    <div class="shot"><img src="img/guest-card-demo.webp" alt="來賓卡填寫示範畫面"></div>
+    <div>
+      <div class="eyebrow">示範｜來賓卡長這樣</div>
+      <h3>代填前先看一次，心裡就有底</h3>
+      <p>預約送出後，系統會給這位來賓一張專屬來賓卡，最上方會顯示訪談時間。電話代填時，照著欄位順序問就好：</p>
+      <ul>
+        <li><b>必填：</b>姓名、公司／職稱、電話或 Email、一段自我介紹、人生中最重要的轉折、您的公益故事</li>
+        <li><b>選填：</b>希望透過節目推動的事、網站或社群連結、不希望在節目中提到的話題</li>
+      </ul>
+      <div class="tip">「不希望提到的話題」一定要問，主持人當天才能避開。</div>
+    </div>
+  </div>
+
+  <div id="warmup" style="margin-top:80px">
+    <div class="eyebrow">訪談前｜二選一</div>
+    <h3 style="font-size:34px;margin:8px 0 14px">會前會：給還不熟節目的來賓先暖身</h3>
+    <p style="color:var(--ink-soft);margin:0">正式訪談另外約時間。不少來賓一開始不清楚《榮樹下》在做什麼，先聊過一次，上節目時會輕鬆自在很多。例如身心平衡發展協會的理事長，一開始也不太懂節目形式，會前會聊完之後就很開心。約好訪談時間時，就在預約群問來賓要選哪一種（範本 H）：</p>
+    <div class="opt2">
+      <div class="a"><span class="tag">選項 1</span><h4>需要提前暖身：安排會前會</h4>
+        <ul><li>不是正式會議，<b>不定時、不定點，也不發通告</b></li>
+        <li>三方（來賓＋主持人＋團隊）約個時間，在 LINE 線上聊一下</li>
+        <li>簡單說明節目形式、之後會怎麼訪問</li>
+        <li>聊完再約正式訪談時間</li></ul></div>
+      <div class="b"><span class="tag">選項 2</span><h4>不需要會前會：直接上節目</h4>
+        <ul><li>請來賓<b>訪談前 30 分鐘</b>先上線</li>
+        <li>測試設備：喇叭聲音、麥克風、鏡頭</li>
+        <li>主持人通常也會提前半小時上線，一起確認</li>
+        <li>用範本 D 提醒時間，並附上 ZOOM 會議室</li></ul></div>
+    </div>
+    <div class="tip">在進度表的「暖身」欄記下「會前會 ✅」或「直接上」，主持人一看就知道這位來賓聊過沒。</div>
+  </div>
+
+  <div class="feature rev" style="margin-top:80px">
+    <div class="ph"><img src="img/interview.webp" alt="線上訪談錄影與 Podcast 錄音"></div>
+    <div>
+      <div class="eyebrow">階段三＋五</div>
+      <h3>訪談錄影，一份素材兩種用途</h3>
+      <p>訪談全程以 ZOOM 錄影。錄音做成 Podcast，發布在 SoundOn「榮樹下」頻道；影片先暫存，等有剪輯人手時，再剪成短影音發布到各平台與頻道。</p>
+      <div class="tip">檔名統一用「EP編號_日期_來賓姓名」，例如「EP15_1104_吳寶玉」，日後換人剪輯也能馬上找到。</div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="no">7</div><h4>準時訪談＋錄影</h4><p>主持人與來賓提前 30 分鐘上線測試設備，在指定時間進行訪談，ZOOM 錄影；建議另外開一支手機錄音備份，以防網路中斷。</p><span class="who g">來賓</span> <span class="who t">團隊</span></div>
+    <div class="step"><div class="no">8</div><h4>感謝＋詢問大群意願</h4><p>訪談後私訊感謝（範本 E），詢問是否願意加入「榮樹下談公益」大群。願意就拉進大群；不方便就完全尊重。</p><span class="who t">團隊</span></div>
+    <div class="step"><div class="no">9</div><h4>移出預約群</h4><p>移出前先在群裡或私訊說明「訪談完成，已移到大群／之後私訊通知上架」，來賓才不會誤以為被踢出。可以每週固定一天批次處理。</p><span class="who t">團隊</span></div>
+    <div class="step"><div class="no">10</div><h4>Podcast 上架</h4><p>錄音剪好上架 SoundOn 後，在大群公告（範本 G），並私訊來賓連結，邀請他轉分享給親友。</p><span class="who t">團隊</span></div>
+    <div class="step"><div class="no">11</div><h4>短影音（有人手時）</h4><p>暫存的 ZOOM 影片，等有剪輯人手時再剪成短影音，發布到節目的平台與頻道。</p><span class="who t">團隊</span></div>
+  </div>
+
+  <div class="feature" style="margin-top:80px;margin-bottom:0">
+    <div class="ph"><img src="img/community.jpg" alt="受訪過的來賓在大榕樹下聚會交流"></div>
+    <div>
+      <div class="eyebrow">善循環</div>
+      <h3>大群：每一位來賓都能再帶一位</h3>
+      <p>每次排定新的訪談，就在大群用固定格式發節目通告（範本 F），附上 ZOOM 會議室，有興趣的人當天都能進來聽故事。大群裡的每個人有兩種參與方式：</p>
+      <p><b>① 自己來當來賓</b>：回覆公告，團隊私訊安排，從階段一開始。<br><b>② 邀請朋友一起來</b>：把網站上的嘉賓席邀請函傳給朋友，朋友加入預約群即可。</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- BETTER -->
+<section id="better"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">04 ／ 優化重點</div>
+    <h2>在你的構想上，再補強的 6 件事</h2>
+    <p>你的「預約群＋大群」架構已經很好，以下是讓它更省力、更不會漏的小調整。</p>
+  </div>
+  <div class="opt">
+    <div><h4>① 預約群用「記事本」置頂場次表</h4><p>每約好一位，就更新一則置頂記事：「11/4 19:30 吳寶玉 ✅來賓卡」。大家一眼看到全部場次，團隊不用翻聊天紀錄。</p></div>
+    <div><h4>② 一律 @標記 對方</h4><p>多人同在一群，訊息開頭一定 @來賓姓名。來賓只看自己被標記的訊息就好，也不會被別人的訊息干擾。</p></div>
+    <div><h4>③ 選數字，不要問開放題</h4><p>不問「您哪天有空？」，改給 2–3 個時段請他回數字，一來一回就能定案。</p></div>
+    <div><h4>④ 來賓卡雙軌：自己填或電話代填</h4><p>預約一定由團隊代送；來賓卡能自己填就自己填，不會填就電話 10 分鐘或語音訊息，團隊代填，不卡流程。</p></div>
+    <div><h4>⑤ 每週一次批次移出</h4><p>不用每場訪完就馬上移出，固定每週日把已訪談的人一次整理，同時發大群邀請，省時又不會漏。</p></div>
+    <div><h4>⑥ 一張進度表追到底</h4><p>用下方 9 個欄位的進度表追蹤每位來賓，誰卡在哪一步一清二楚，交接給其他同工也不會斷。</p></div>
+  </div>
+</div></section>
+
+<!-- TRACKER -->
+<section id="tracker"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">05 ／ 進度追蹤表</div>
+    <h2>每位來賓，9 個檢查點</h2>
+    <p>可以照這個欄位開一張 Google 試算表，團隊共用。下面是填寫示範。</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>來賓</th><th>邀請人</th><th>進預約群</th><th>暖身</th><th>訪談時間</th><th>代預約</th><th>來賓卡</th><th>已訪談</th><th>大群意願</th><th>Podcast</th><th>短影音</th></tr></thead>
+      <tbody>
+        <tr><td>（範例）陳先生</td><td>邱裕榮</td><td class="c">✅</td><td>會前會 ✅</td><td>11/4 19:30</td><td class="c">✅</td><td>團隊代填 ✅</td><td class="c">⬜</td><td class="c">—</td><td class="c">⬜</td><td class="c">⬜</td></tr>
+        <tr><td>（範例）王大明</td><td>大群推薦</td><td class="c">✅</td><td>待詢問</td><td>待確認</td><td class="c">⬜</td><td class="c">⬜</td><td class="c">⬜</td><td class="c">—</td><td class="c">⬜</td><td class="c">⬜</td></tr>
+        <tr><td>（範例）李美華</td><td>吳大樹</td><td class="c">已移出</td><td>直接上</td><td>10/25 15:00</td><td class="c">✅</td><td>自己填 ✅</td><td class="c">✅</td><td>願意 → 已入大群</td><td class="c">✅</td><td>暫存待剪</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<!-- TEMPLATES -->
+<section id="tpl" style="background:var(--paper-2)"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">06 ／ 訊息範本</div>
+    <h2>直接複製，貼到 LINE 就能用</h2>
+    <p>【　】裡的內容請換成實際資料。ZOOM 是固定的專用會議室，範本裡已經放好會議 ID、密碼和連結，每次都一樣。</p>
+  </div>
+  <div class="tpls">
+<div class="tpl"><header><h4>A　私訊邀約<small>階段一｜邀請時</small></h4><button class="copy">複製</button></header><pre>【稱呼】您好！
+我是榮樹下 Podcast 的【姓名】。想邀請您來節目聊聊您的故事，一小時、線上進行，很輕鬆，像在樹下泡茶聊天一樣。
+
+麻煩您點下面這個連結，加入我們的「預約群」，時間和其他小事，我們都會在群裡幫您安排好，您不用操作任何系統：
+https://line.me/ti/g/eHkz8wB57g
+
+節目介紹：https://event.bymyway.com/curated/rongtree/</pre></div>
+
+<div class="tpl"><header><h4>B　預約群歡迎＋約時間<small>階段二｜進群後</small></h4><button class="copy">複製</button></header><pre>@【來賓姓名】 歡迎您！🌳
+想跟您約訪談時間，以下三個時段，請直接回覆數字就好：
+
+1️⃣ 【11/5（四）19:30–20:30】
+2️⃣ 【11/7（六）19:00–20:00】
+3️⃣ 【11/9（一）20:00–21:00】
+
+都不方便也沒關係，告訴我們哪幾天晚上比較有空即可。</pre></div>
+
+<div class="tpl"><header><h4>C　預約完成＋來賓卡<small>階段二｜代預約後</small></h4><button class="copy">複製</button></header><pre>@【來賓姓名】 已經幫您預約好了 ✅
+📅 訪談時間：【11/5（四）19:30–20:30】
+💻 當天點下面的連結就能上線：
+榮樹下ZOOM會議室
+會議ID：345 678 9955
+密碼：513514
+https://us06web.zoom.us/j/3456789955?pwd=GeAeKugkXMo5GZHAfgSRjNb1NzaBVk.1
+
+另外想請您花 10 分鐘填一份「來賓卡」，主持人會先讀過，當天就能直接聊到重點：
+【來賓卡連結】
+
+如果覺得填寫不方便，回覆「請幫我填」，我們打個電話給您，10 分鐘聊完就幫您填好。</pre></div>
+
+<div class="tpl"><header><h4>D　訪談提醒<small>階段二｜前一天＋當天</small></h4><button class="copy">複製</button></header><pre>@【來賓姓名】 提醒您 🌳
+明天【11/5（四）19:30】是您的榮樹下訪談。
+榮樹下ZOOM會議室
+會議ID：345 678 9955
+密碼：513514
+https://us06web.zoom.us/j/3456789955?pwd=GeAeKugkXMo5GZHAfgSRjNb1NzaBVk.1
+
+請在【19:00】（開始前 30 分鐘）先上線，主持人會陪您測試喇叭、麥克風和鏡頭。
+建議找個安靜的地方，戴耳機效果會更好。
+有任何問題，直接在這裡回覆我們就可以了！</pre></div>
+
+<div class="tpl"><header><h4>E　訪談後感謝＋大群邀請<small>階段四｜私訊</small></h4><button class="copy">複製</button></header><pre>【稱呼】今天真的謝謝您！您的故事很動人 🙏
+節目剪好上架後，我們會第一時間把連結傳給您。
+
+另外，我們有一個「榮樹下談公益」大群，裡面都是受訪過的來賓與工作團隊，會分享每次的訪談公告與節目上架消息。
+想加入的話回覆「好」，我們就邀請您；如果平常比較少用 LINE，也完全沒關係，不用勉強喔！
+
+（預約群的任務完成了，我們之後會把您移出預約群，保持群組清爽。）</pre></div>
+
+<div class="tpl"><header><h4>F　大群節目通告（固定格式）<small>大群｜訪談當天發布</small></h4><button class="copy">複製</button></header><pre>「榮樹下-說古論今話家長」
+本日節目：榮樹下-【談公益】
+說故事的人：
+【單位＋職稱＋姓名】
+【單位＋職稱＋姓名】
+
+參與說故事的人：
+【單位＋職稱＋姓名】
+
+主持人：
+邱裕榮＆吳大樹
+
+榮樹下ZOOM會議室
+會議ID：345 678 9955
+密碼：513514
+https://us06web.zoom.us/j/3456789955?pwd=GeAeKugkXMo5GZHAfgSRjNb1NzaBVk.1
+有興趣聽到這個故事的人，今天【10／27周二晚上8點】，
+歡迎進來一起聽故事。
+
+一起
+行公益，
+好憐憫，
+存謙卑的心，
+活出愛，跑起來！</pre></div>
+
+<div class="tpl"><header><h4>F+　通告後補一則：兩種參與方式<small>大群｜可選</small></h4><button class="copy">複製</button></header><pre>✋ 聽完故事，也歡迎您參與：
+① 想自己來當來賓 → 回覆「我想上」，我們私訊您安排
+② 想邀請朋友 → 把邀請函傳給他：
+https://event.bymyway.com/curated/rongtree/invite.html</pre></div>
+
+<div class="tpl"><header><h4>G　Podcast 上架通知<small>階段五｜大群＋私訊來賓</small></h4><button class="copy">複製</button></header><pre>🎧【榮樹下 新集數上架】EP.【15】
+【來賓姓名】｜【集數標題】
+
+收聽：【SoundOn 單集連結】
+全部節目：https://player.soundon.fm/p/01bac58b-741f-4cbc-8fa6-58dd45f24923
+
+歡迎轉分享給身邊的朋友，讓更多人聽見這個故事 🙏</pre></div>
+
+<div class="tpl"><header><h4>H　詢問要不要會前會<small>預約群｜約好時間後</small></h4><button class="copy">複製</button></header><pre>@【來賓姓名】 訪談前想跟您確認一件小事，請回覆數字就好：
+
+1️⃣ 想先了解節目怎麼進行 → 我們約個時間，在 LINE 上輕鬆聊一下（不是正式會議，十幾分鐘就好）
+2️⃣ 不用了，直接上節目 → 當天請提前 30 分鐘上線，主持人會陪您測試聲音和鏡頭
+
+都可以，看您哪一種比較自在 🌳</pre></div>
+
+<div class="tpl"><header><h4>I　會前會邀約<small>選了 1 的來賓｜三方 LINE</small></h4><button class="copy">複製</button></header><pre>@【來賓姓名】 好的！那我們先輕鬆聊聊 😊
+【11/2（一）晚上8點】左右方便嗎？我們會用 LINE 打給您，主持人【邱裕榮】也會一起。
+
+會跟您說明：
+・節目大概怎麼進行
+・主持人會怎麼問、可以聊哪些故事
+・當天怎麼上線
+
+不用準備什麼，就像喝茶聊天一樣。</pre></div>
+  </div>
+</div></section>
+
+<!-- LINKS -->
+<section id="links"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">07 ／ 常用連結</div>
+    <h2>團隊工具箱</h2>
+  </div>
+  <div class="links">
+    <div class="linklist">
+      <a href="https://line.me/ti/g/eHkz8wB57g" target="_blank" rel="noopener"><b>① 預約群（待訪來賓）</b><span>LINE 群組 ↗</span></a>
+      <a href="https://line.me/ti/g/XjV_6Vah3s" target="_blank" rel="noopener"><b>② 榮樹下談公益（大群）</b><span>LINE 群組 ↗</span></a>
+      <a href="https://event.bymyway.com/curated/rongtree/#prep" target="_blank" rel="noopener"><b>預約系統（空檔與預約）</b><span>直接到預約區 ↗</span></a>
+      <a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener"><b>節目網站首頁</b><span>節目介紹 ↗</span></a>
+      <a class="zoomcard" href="https://us06web.zoom.us/j/3456789955?pwd=GeAeKugkXMo5GZHAfgSRjNb1NzaBVk.1" target="_blank" rel="noopener"><b>榮樹下專用 ZOOM 會議室 ↗</b><span>會議 ID：345 678 9955　密碼：513514<br>固定會議室，每次都用這一個</span></a>
+      <a href="https://event.bymyway.com/rongtree/a/b99f99e2f2b0" target="_blank" rel="noopener"><b>後台（團隊專用）</b><span>查看來賓卡 ↗</span></a>
+      <a href="https://event.bymyway.com/curated/rongtree/invite.html" target="_blank" rel="noopener"><b>嘉賓席邀請函</b><span>給來賓邀朋友 ↗</span></a>
+      <a href="https://player.soundon.fm/p/01bac58b-741f-4cbc-8fa6-58dd45f24923" target="_blank" rel="noopener"><b>SoundOn Podcast 頻道</b><span>全部集數 ↗</span></a>
+    </div>
+    <div class="qrs">
+      <div class="qr">
+        <img src="2D3165A9-C531-49E0-81B2-AF0279AAFD47-mvt5m2wh.webp" alt="預約群 LINE QR Code">
+        <p><b>① 預約群 QR Code</b><br>邀請受訪時，請來賓用 LINE 掃描加入</p>
+      </div>
+      <div class="qr">
+        <img src="img/biggroup-qr.png" alt="榮樹下談公益大群 LINE QR Code">
+        <p><b>② 大群 QR Code</b><br>訪談後，來賓願意才給他掃，不勉強</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<footer><b>榮樹下</b>　做對的事，自然把事做對。<br>來賓邀約 SOP ‧ 工作團隊內部使用</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(btn=>{
+  btn.addEventListener('click',async()=>{
+    const t=btn.closest('.tpl').querySelector('pre').innerText;
+    try{await navigator.clipboard.writeText(t)}catch(e){
+      const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+    btn.textContent='已複製 ✓';btn.classList.add('done');
+    setTimeout(()=>{btn.textContent='複製';btn.classList.remove('done')},1800);
+  });
+});
+</script>
+</body>
+</html>
