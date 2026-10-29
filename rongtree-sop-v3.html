@@ -146,6 +146,15 @@ th,td{padding:14px 16px;border-bottom:1px solid var(--rule);text-align:left;vert
 th{background:var(--forest);color:#f6e9c9;font-family:var(--serif);font-weight:700}
 td.c{text-align:center}
 tr:last-child td{border-bottom:none}
+/* 進度追蹤表（可勾選） */
+.tk input[type=checkbox]{width:26px;height:26px;accent-color:var(--forest);cursor:pointer;display:block;margin:0 auto}
+.tk select{font:inherit;font-size:20px;padding:4px 8px;border:1px solid var(--rule);border-radius:8px;background:#fff;color:var(--ink);max-width:200px}
+.tk td.c{text-align:center}
+.tk tr.past td:first-child{color:var(--ink-soft)}
+.tk a{color:var(--gold-deep);font-weight:700}
+.tk-status{min-height:1.75em;margin:12px 0 0;color:var(--ink-soft)}
+.tk-status.err{color:var(--rust);font-weight:700}
+
 
 /* templates */
 .tpls{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:22px}
@@ -604,23 +613,20 @@ https://event.bymyway.com/curated/rongtree/invite.html</pre></div>
   </div>
 </div></section>
 
-<!-- TRACKER -->
+<!-- TRACKER 進度追蹤表：網頁直接勾選、存進資料庫（/api/rongtree/tracker，2026-10-29 教練：不用另開 Google 試算表） -->
 <section id="tracker"><div class="wrap">
   <div class="sec-head">
     <div class="eyebrow">06 ／ 進度追蹤表</div>
     <h2>每位來賓，9 個檢查點</h2>
-    <p>可以照這個欄位開一張 Google 試算表，團隊共用。下面是填寫示範。</p>
+    <p>直接在下面勾選或選擇，會自動存進資料庫，團隊每個人看到的都是同一份，不用另開試算表。來賓、邀請人、訪談時間、代預約、來賓卡是系統自動帶出來的，不用勾。</p>
   </div>
   <div class="tablewrap">
-    <table>
+    <table class="tk">
       <thead><tr><th>來賓</th><th>邀請人</th><th>進預約群</th><th>暖身</th><th>訪談時間</th><th>代預約</th><th>來賓卡</th><th>已訪談</th><th>大群意願</th><th>Podcast</th><th>短影音</th></tr></thead>
-      <tbody>
-        <tr><td>（範例）陳先生</td><td>邱裕榮</td><td class="c">✅</td><td>會前會 ✅</td><td>11/4 19:30</td><td class="c">✅</td><td>團隊代填 ✅</td><td class="c">⬜</td><td class="c">—</td><td class="c">⬜</td><td class="c">⬜</td></tr>
-        <tr><td>（範例）王大明</td><td>大群推薦</td><td class="c">✅</td><td>待詢問</td><td>待確認</td><td class="c">⬜</td><td class="c">⬜</td><td class="c">⬜</td><td class="c">—</td><td class="c">⬜</td><td class="c">⬜</td></tr>
-        <tr><td>（範例）李美華</td><td>吳大樹</td><td class="c">已移出</td><td>直接上</td><td>10/25 15:00</td><td class="c">✅</td><td>自己填 ✅</td><td class="c">✅</td><td>願意 → 已入大群</td><td class="c">✅</td><td>暫存待剪</td></tr>
-      </tbody>
+      <tbody id="tk-body"><tr><td colspan="11">讀取中…</td></tr></tbody>
     </table>
   </div>
+  <p class="tk-status" id="tk-status" aria-live="polite"></p>
 </div></section>
 
 <!-- BETTER -->
@@ -682,6 +688,37 @@ document.querySelectorAll('.copy').forEach(btn=>{
     setTimeout(()=>{btn.textContent='複製';btn.classList.remove('done')},1800);
   });
 });
+/* 進度追蹤表：讀寫 /api/rongtree/tracker（團隊代碼同來賓卡後台）；勾一下就存 */
+(()=>{
+  const body=document.getElementById('tk-body'),st=document.getElementById('tk-status');
+  if(!body)return;
+  const API='/api/rongtree/tracker/b99f99e2f2b0';
+  const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const when=(d,s)=>{const x=new Date(d+'T00:00:00+08:00');return `${x.getMonth()+1}/${x.getDate()}（${'日一二三四五六'[x.getDay()]}）${s}`;};
+  let F={};
+  const cell=(r,f)=>F[f]==='check'
+    ?`<td class="c"><input type="checkbox" data-id="${esc(r.id)}" data-f="${f}" ${r[f]?'checked':''} aria-label="${esc(r.guest||r.inviter)} ${f}"></td>`
+    :`<td><select data-id="${esc(r.id)}" data-f="${f}">${F[f].map(o=>`<option value="${esc(o)}" ${o===r[f]?'selected':''}>${o?esc(o):'⬜'}</option>`).join('')}</select></td>`;
+  const show=(t,err)=>{st.textContent=t;st.classList.toggle('err',!!err)};
+  fetch(API,{cache:'no-store'}).then(r=>r.json()).then(d=>{
+    if(!d.ok)throw 0;F=d.fields;
+    body.innerHTML=d.rows.length?d.rows.map(r=>`<tr class="${r.past?'past':''}"><td>${esc(r.guest)||'（待確認）'}</td><td>${esc(r.inviter)||'—'}</td>`+
+      cell(r,'group')+cell(r,'warm')+`<td>${when(r.date,r.start)}</td><td class="c">${esc(r.booked)}</td>`+
+      `<td>${r.cards?`已交 ✅${r.cards>1?`（${r.cards} 位）`:''}`:(r.form?`<a href="${esc(r.form)}" target="_blank" rel="noopener">未交｜代填 →</a>`:'⬜')}</td>`+
+      cell(r,'done')+cell(r,'biggroup')+cell(r,'podcast')+cell(r,'shorts')+`</tr>`).join('')
+      :'<tr><td colspan="11">目前沒有訪談。</td></tr>';
+  }).catch(()=>{body.innerHTML='<tr><td colspan="11">暫時讀不到進度表，請稍後重新整理。</td></tr>'});
+  body.addEventListener('change',e=>{
+    const el=e.target.closest('[data-f]');if(!el)return;
+    const value=el.type==='checkbox'?el.checked:el.value,prev=el.type==='checkbox'?!el.checked:el.dataset.prev;
+    show('儲存中…');
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:el.dataset.id,field:el.dataset.f,value})})
+      .then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error||'');el.dataset.prev=el.value;show('已存 ✓ '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}))})
+      .catch(err=>{if(el.type==='checkbox')el.checked=prev;else if(prev!==undefined)el.value=prev;show('沒存成功'+(err.message?'：'+err.message:'')+'，請再試一次',true)});
+  });
+  body.addEventListener('focusin',e=>{const el=e.target.closest('select[data-f]');if(el)el.dataset.prev=el.value});
+})();
+
 /* 前置作業：讀 /api/rongtree/prep（與節目網站 #prep 同一份即時資料：教練行程總表裡接下來的榮樹下訪談＋空檔） */
 (()=>{
   const slots=document.getElementById('prep-slots'),open=document.getElementById('prep-open'),asof=document.getElementById('prep-asof');
